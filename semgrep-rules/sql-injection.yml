@@ -1,0 +1,13 @@
+﻿
+rules:
+  - id: flask-sql-injection
+    languages:
+      - python
+    severity: ERROR
+    message: User-controlled input is interpolated into SQL and passed to execute(). Use parameterized queries.
+    mode: taint
+    pattern-sources:
+      - pattern: request.form.get(...)
+      - pattern: request.args.get(...)
+    pattern-sinks:
+      - pattern: $DB.execute($QUERY)
