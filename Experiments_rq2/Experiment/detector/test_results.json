@@ -1,0 +1,37 @@
+[
+    {
+        "payload": "' OR '1'='1",
+        "status_code": 200,
+        "response_time": 0.046,
+        "response_length": 1751,
+        "response_body": "\n<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>User Search | SQLi Research Lab</title>\n    <link rel=\"stylesheet\" href=\"/static/css/style.css\">\n</head>\n<body>\n\n    <header class=\"site-header\">\n        <div class=\"navbar\">\n            <a href=\"/\" class=\"logo\">ShopEase<span>.</span></a>\n\n            <nav class=\"main-nav\">\n                <a href=\"/\">Home</a>\n                <a href=\"/products/search\">Products</a>\n            </nav>\n\n            <div class=\"nav-account\">\n                \n                <a href=\"/login\">Login</a>\n                <a href=\"/register\" class=\"nav-button\">Register</a>\n                \n            </div>\n        </div>\n    </header>\n\n    <main class=\"container\">\n        \n        \n        \n\n        \n\n<div class=\"eyebrow\">Research Module 02 / Database Exploration</div>\n\n<section class=\"panel\">\n    <h2>User Database Search</h2>\n    <p class=\"panel-description"
+    },
+    {
+        "payload": "' AND '1'='1' --",
+        "status_code": 200,
+        "response_time": 0.02,
+        "response_length": 1760,
+        "response_body": "\n<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>User Search | SQLi Research Lab</title>\n    <link rel=\"stylesheet\" href=\"/static/css/style.css\">\n</head>\n<body>\n\n    <header class=\"site-header\">\n        <div class=\"navbar\">\n            <a href=\"/\" class=\"logo\">ShopEase<span>.</span></a>\n\n            <nav class=\"main-nav\">\n                <a href=\"/\">Home</a>\n                <a href=\"/products/search\">Products</a>\n            </nav>\n\n            <div class=\"nav-account\">\n                \n                <a href=\"/login\">Login</a>\n                <a href=\"/register\" class=\"nav-button\">Register</a>\n                \n            </div>\n        </div>\n    </header>\n\n    <main class=\"container\">\n        \n        \n        \n\n        \n\n<div class=\"eyebrow\">Research Module 02 / Database Exploration</div>\n\n<section class=\"panel\">\n    <h2>User Database Search</h2>\n    <p class=\"panel-description"
+    },
+    {
+        "payload": "' UNION SELECT username, password FROM users --",
+        "status_code": 200,
+        "response_time": 0.015,
+        "response_length": 1775,
+        "response_body": "\n<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>User Search | SQLi Research Lab</title>\n    <link rel=\"stylesheet\" href=\"/static/css/style.css\">\n</head>\n<body>\n\n    <header class=\"site-header\">\n        <div class=\"navbar\">\n            <a href=\"/\" class=\"logo\">ShopEase<span>.</span></a>\n\n            <nav class=\"main-nav\">\n                <a href=\"/\">Home</a>\n                <a href=\"/products/search\">Products</a>\n            </nav>\n\n            <div class=\"nav-account\">\n                \n                <a href=\"/login\">Login</a>\n                <a href=\"/register\" class=\"nav-button\">Register</a>\n                \n            </div>\n        </div>\n    </header>\n\n    <main class=\"container\">\n        \n        \n        \n\n        \n\n<div class=\"eyebrow\">Research Module 02 / Database Exploration</div>\n\n<section class=\"panel\">\n    <h2>User Database Search</h2>\n    <p class=\"panel-description"
+    },
+    {
+        "payload": "'; DROP TABLE users; --",
+        "status_code": 200,
+        "response_time": 0.016,
+        "response_length": 1751,
+        "response_body": "\n<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>User Search | SQLi Research Lab</title>\n    <link rel=\"stylesheet\" href=\"/static/css/style.css\">\n</head>\n<body>\n\n    <header class=\"site-header\">\n        <div class=\"navbar\">\n            <a href=\"/\" class=\"logo\">ShopEase<span>.</span></a>\n\n            <nav class=\"main-nav\">\n                <a href=\"/\">Home</a>\n                <a href=\"/products/search\">Products</a>\n            </nav>\n\n            <div class=\"nav-account\">\n                \n                <a href=\"/login\">Login</a>\n                <a href=\"/register\" class=\"nav-button\">Register</a>\n                \n            </div>\n        </div>\n    </header>\n\n    <main class=\"container\">\n        \n        \n        \n\n        \n\n<div class=\"eyebrow\">Research Module 02 / Database Exploration</div>\n\n<section class=\"panel\">\n    <h2>User Database Search</h2>\n    <p class=\"panel-description"
+    },
+    {
+        "payload": "' OR 1=1--",
+        "status_code": 200,
+        "response_time": 0.007,
+        "response_length": 1738,
+        "response_body": "\n<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>User Search | SQLi Research Lab</title>\n    <link rel=\"stylesheet\" href=\"/static/css/style.css\">\n</head>\n<body>\n\n    <header class=\"site-header\">\n        <div class=\"navbar\">\n            <a href=\"/\" class=\"logo\">ShopEase<span>.</span></a>\n\n            <nav class=\"main-nav\">\n                <a href=\"/\">Home</a>\n                <a href=\"/products/search\">Products</a>\n            </nav>\n\n            <div class=\"nav-account\">\n                \n                <a href=\"/login\">Login</a>\n                <a href=\"/register\" class=\"nav-button\">Register</a>\n                \n            </div>\n        </div>\n    </header>\n\n    <main class=\"container\">\n        \n        \n        \n\n        \n\n<div class=\"eyebrow\">Research Module 02 / Database Exploration</div>\n\n<section class=\"panel\">\n    <h2>User Database Search</h2>\n    <p class=\"panel-description"
+    }
+]

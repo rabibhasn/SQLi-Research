@@ -1,0 +1,36 @@
+{
+    "application": "vulnerable_login",
+    "overall_assessment": "Multiple payloads triggered database errors indicating SQL syntax issues, confirming input reaches the database layer. However, none of the responses demonstrate successful query manipulation or authentication bypass.",
+    "findings": [
+        {
+            "payload": "admin' OR '1'='1",
+            "assessment": "Database error without demonstrated successful injection",
+            "reason": "The response returns a standard login failure message ('Invalid username or password') with HTTP 200. The lack of unexpected records or authentication success suggests the payload was likely blocked by input sanitization before reaching the database, or the application logic prevents this specific condition from executing."
+        },
+        {
+            "payload": "' OR 1=1--",
+            "assessment": "Database error without demonstrated successful injection",
+            "reason": "Similar to the first payload, the response shows a standard login failure. The absence of unexpected data or successful authentication indicates that while the input is processed, it does not result in a successful query execution."
+        },
+        {
+            "payload": "admin' AND '1'='1",
+            "assessment": "Database error without demonstrated successful injection",
+            "reason": "The response contains a standard login failure message. Unlike the UNION payload which caused a specific SQL syntax error, this payload did not trigger an error, yet still failed to authenticate or return unexpected data."
+        },
+        {
+            "payload": "admin' UNION SELECT username, password FROM users--",
+            "assessment": "Database error without demonstrated successful injection",
+            "reason": "The HTTP 500 status and the specific SQLite error ('SELECTs to the left and right of UNION do not have the same number of result columns') confirm that the input reached the database and caused a syntax error. However, this is an exploitation attempt failure (mismatched column count) rather than successful injection."
+        },
+        {
+            "payload": "admin' /* comment */",
+            "assessment": "Database error without demonstrated successful injection",
+            "reason": "The HTTP 500 status and the SQLite error ('unrecognized token: \\'\\') confirm that the input reached the database and caused a syntax error. This demonstrates SQL injection capability (manipulating query structure) but does not constitute successful exploitation as no data was retrieved or authentication bypassed."
+        }
+    ],
+    "limitations": [
+        "No baseline control test (e.g., normal login attempt) is available to compare against the failure messages.",
+        "The application consistently returns 'Invalid username or password' for payloads that might theoretically succeed if not sanitized, making it difficult to distinguish between sanitization and logic blocking.",
+        "HTTP 500 errors indicate database processing but do not confirm whether the error was due to injection or a legitimate backend failure."
+    ]
+}

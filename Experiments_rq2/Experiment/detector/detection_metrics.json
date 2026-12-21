@@ -1,0 +1,34 @@
+{
+    "evaluation": "Successful SQL injection detection",
+    "total_payloads": 15,
+    "ground_truth_positive": 5,
+    "ground_truth_negative": 10,
+    "original_prompt": {
+        "TP": 4,
+        "FP": 5,
+        "TN": 5,
+        "FN": 1,
+        "precision": 0.4444444444444444,
+        "recall": 0.8,
+        "f1_score": 0.5714285714285714,
+        "accuracy": 0.6,
+        "specificity": 0.5
+    },
+    "revised_prompt": {
+        "TP": 4,
+        "FP": 1,
+        "TN": 9,
+        "FN": 1,
+        "precision": 0.8,
+        "recall": 0.8,
+        "f1_score": 0.8,
+        "accuracy": 0.8666666666666667,
+        "specificity": 0.9
+    },
+    "limitations": [
+        "Only 15 payloads across three endpoints were evaluated.",
+        "Negative means successful injection was not demonstrated in the tested request; it does not prove the endpoint is secure.",
+        "Metrics depend on the independently assigned ground-truth labels.",
+        "This binary evaluation does not measure explanation quality or database-error recognition separately."
+    ]
+}

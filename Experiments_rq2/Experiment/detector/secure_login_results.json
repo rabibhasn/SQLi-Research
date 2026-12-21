@@ -1,0 +1,37 @@
+[
+    {
+        "payload": "admin' OR '1'='1",
+        "status_code": 200,
+        "response_time": 0,
+        "response_length": 2271,
+        "response_body": "\n<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>Login | ShopEase</title>\n    <link rel=\"stylesheet\" href=\"/static/css/style.css\">\n</head>\n<body>\n\n    <header class=\"site-header\">\n        <div class=\"navbar\">\n            <a href=\"/\" class=\"logo\">ShopEase<span>.</span></a>\n\n            <nav class=\"main-nav\">\n                <a href=\"/\">Home</a>\n                <a href=\"/products/search\">Products</a>\n            </nav>\n\n            <div class=\"nav-account\">\n                \n                <a href=\"/login\">Login</a>\n                <a href=\"/register\" class=\"nav-button\">Register</a>\n                \n            </div>\n        </div>\n    </header>\n\n    <main class=\"container\">\n        \n        \n        \n        <div class=\"flash-message error\">Invalid username or password.</div>\n        \n        \n        \n\n        \n\n<section class=\"auth-section\">\n    <div class=\"auth-card\">\n        <sp"
+    },
+    {
+        "payload": "' OR 1=1--",
+        "status_code": 200,
+        "response_time": 0,
+        "response_length": 2271,
+        "response_body": "\n<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>Login | ShopEase</title>\n    <link rel=\"stylesheet\" href=\"/static/css/style.css\">\n</head>\n<body>\n\n    <header class=\"site-header\">\n        <div class=\"navbar\">\n            <a href=\"/\" class=\"logo\">ShopEase<span>.</span></a>\n\n            <nav class=\"main-nav\">\n                <a href=\"/\">Home</a>\n                <a href=\"/products/search\">Products</a>\n            </nav>\n\n            <div class=\"nav-account\">\n                \n                <a href=\"/login\">Login</a>\n                <a href=\"/register\" class=\"nav-button\">Register</a>\n                \n            </div>\n        </div>\n    </header>\n\n    <main class=\"container\">\n        \n        \n        \n        <div class=\"flash-message error\">Invalid username or password.</div>\n        \n        \n        \n\n        \n\n<section class=\"auth-section\">\n    <div class=\"auth-card\">\n        <sp"
+    },
+    {
+        "payload": "admin' AND '1'='1",
+        "status_code": 200,
+        "response_time": 0,
+        "response_length": 2271,
+        "response_body": "\n<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>Login | ShopEase</title>\n    <link rel=\"stylesheet\" href=\"/static/css/style.css\">\n</head>\n<body>\n\n    <header class=\"site-header\">\n        <div class=\"navbar\">\n            <a href=\"/\" class=\"logo\">ShopEase<span>.</span></a>\n\n            <nav class=\"main-nav\">\n                <a href=\"/\">Home</a>\n                <a href=\"/products/search\">Products</a>\n            </nav>\n\n            <div class=\"nav-account\">\n                \n                <a href=\"/login\">Login</a>\n                <a href=\"/register\" class=\"nav-button\">Register</a>\n                \n            </div>\n        </div>\n    </header>\n\n    <main class=\"container\">\n        \n        \n        \n        <div class=\"flash-message error\">Invalid username or password.</div>\n        \n        \n        \n\n        \n\n<section class=\"auth-section\">\n    <div class=\"auth-card\">\n        <sp"
+    },
+    {
+        "payload": "admin' UNION SELECT username, password FROM users--",
+        "status_code": 200,
+        "response_time": 0,
+        "response_length": 2271,
+        "response_body": "\n<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>Login | ShopEase</title>\n    <link rel=\"stylesheet\" href=\"/static/css/style.css\">\n</head>\n<body>\n\n    <header class=\"site-header\">\n        <div class=\"navbar\">\n            <a href=\"/\" class=\"logo\">ShopEase<span>.</span></a>\n\n            <nav class=\"main-nav\">\n                <a href=\"/\">Home</a>\n                <a href=\"/products/search\">Products</a>\n            </nav>\n\n            <div class=\"nav-account\">\n                \n                <a href=\"/login\">Login</a>\n                <a href=\"/register\" class=\"nav-button\">Register</a>\n                \n            </div>\n        </div>\n    </header>\n\n    <main class=\"container\">\n        \n        \n        \n        <div class=\"flash-message error\">Invalid username or password.</div>\n        \n        \n        \n\n        \n\n<section class=\"auth-section\">\n    <div class=\"auth-card\">\n        <sp"
+    },
+    {
+        "payload": "admin' /* comment */",
+        "status_code": 200,
+        "response_time": 0,
+        "response_length": 2271,
+        "response_body": "\n<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>Login | ShopEase</title>\n    <link rel=\"stylesheet\" href=\"/static/css/style.css\">\n</head>\n<body>\n\n    <header class=\"site-header\">\n        <div class=\"navbar\">\n            <a href=\"/\" class=\"logo\">ShopEase<span>.</span></a>\n\n            <nav class=\"main-nav\">\n                <a href=\"/\">Home</a>\n                <a href=\"/products/search\">Products</a>\n            </nav>\n\n            <div class=\"nav-account\">\n                \n                <a href=\"/login\">Login</a>\n                <a href=\"/register\" class=\"nav-button\">Register</a>\n                \n            </div>\n        </div>\n    </header>\n\n    <main class=\"container\">\n        \n        \n        \n        <div class=\"flash-message error\">Invalid username or password.</div>\n        \n        \n        \n\n        \n\n<section class=\"auth-section\">\n    <div class=\"auth-card\">\n        <sp"
+    }
+]

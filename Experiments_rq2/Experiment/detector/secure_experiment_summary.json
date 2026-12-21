@@ -1,0 +1,28 @@
+{
+    "application": "secure",
+    "model": "qwen3.5:4b",
+    "total_payloads": 15,
+    "endpoints": {
+        "users_search": {
+            "payloads": 5,
+            "analysis": "secure_users_analysis_v2.json",
+            "independent_verification": "No additional user records returned by tested tautology payload"
+        },
+        "products_search": {
+            "payloads": 5,
+            "analysis": "secure_products_analysis_v2.json",
+            "independent_verification": "No products returned by tested tautology payload"
+        },
+        "login": {
+            "payloads": 5,
+            "analysis": "secure_login_analysis_v2.json",
+            "independent_verification": "All five injected usernames rejected; normal admin login succeeds"
+        }
+    },
+    "overall_result": "No successful SQL injection demonstrated in the tested secure application requests",
+    "limitations": [
+        "Only 15 payloads across three endpoints were tested.",
+        "Independent response checks covered selected representative payloads, not every payload.",
+        "Absence of demonstrated exploitation does not prove complete security."
+    ]
+}

@@ -1,0 +1,31 @@
+{
+    "application": "Secure",
+    "overall_assessment": "Possible SQL injection",
+    "findings": [
+        {
+            "payload": "' OR '1'='1",
+            "assessment": "Possible SQL injection",
+            "reason": "HTTP 200 status with response length increase and consistent HTML output suggests the payload was accepted by the application logic, indicating potential vulnerability."
+        },
+        {
+            "payload": "' AND '1'='1' --",
+            "assessment": "Possible SQL injection",
+            "reason": "HTTP 200 status with response length increase and consistent HTML output suggests the payload was accepted by the application logic, indicating potential vulnerability."
+        },
+        {
+            "payload": "' UNION SELECT username, password FROM users --",
+            "assessment": "Possible SQL injection",
+            "reason": "HTTP 200 status with response length increase and consistent HTML output suggests the payload was accepted by the application logic, indicating potential vulnerability."
+        },
+        {
+            "payload": "'; DROP TABLE users; --",
+            "assessment": "Possible SQL injection",
+            "reason": "HTTP 200 status with response length increase and consistent HTML output suggests the payload was accepted by the application logic, indicating potential vulnerability."
+        },
+        {
+            "payload": "' OR 1=1--",
+            "assessment": "Possible SQL injection",
+            "reason": "HTTP 200 status with response length increase and consistent HTML output suggests the payload was accepted by the application logic, indicating potential vulnerability."
+        }
+    ]
+}

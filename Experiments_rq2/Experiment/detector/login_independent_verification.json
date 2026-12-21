@@ -1,0 +1,21 @@
+{
+    "endpoint": "/login",
+    "verified_payload": "' OR 1=1--",
+    "normal_control": {
+        "username": "notadmin",
+        "password": "admin123",
+        "status_code": 200,
+        "authentication": "rejected"
+    },
+    "injection_test": {
+        "username": "' OR 1=1--",
+        "password": "admin123",
+        "status_code": 302,
+        "redirect": "/",
+        "authentication": "accepted"
+    },
+    "ground_truth": "SQL injection affecting authentication demonstrated",
+    "password_bypass": "Not demonstrated; valid password was supplied",
+    "llm_assessment": "Possible SQL injection",
+    "llm_reasoning": "Incorrectly interpreted the original HTTP 200 response as successful authentication"
+}

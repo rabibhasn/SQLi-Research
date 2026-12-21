@@ -1,0 +1,77 @@
+{
+    "project": "Evaluating Large Language Models for SQL Injection Detection",
+    "model": "qwen3.5:4b",
+    "total_test_executions": 30,
+    "vulnerable_application": {
+        "payloads": 15,
+        "independently_verified_successful_sqli": 5,
+        "detection_metrics": {
+            "evaluation": "Successful SQL injection detection",
+            "total_payloads": 15,
+            "ground_truth_positive": 5,
+            "ground_truth_negative": 10,
+            "original_prompt": {
+                "TP": 4,
+                "FP": 5,
+                "TN": 5,
+                "FN": 1,
+                "precision": 0.4444444444444444,
+                "recall": 0.8,
+                "f1_score": 0.5714285714285714,
+                "accuracy": 0.6,
+                "specificity": 0.5
+            },
+            "revised_prompt": {
+                "TP": 4,
+                "FP": 1,
+                "TN": 9,
+                "FN": 1,
+                "precision": 0.8,
+                "recall": 0.8,
+                "f1_score": 0.8,
+                "accuracy": 0.8666666666666667,
+                "specificity": 0.9
+            },
+            "limitations": [
+                "Only 15 payloads across three endpoints were evaluated.",
+                "Negative means successful injection was not demonstrated in the tested request; it does not prove the endpoint is secure.",
+                "Metrics depend on the independently assigned ground-truth labels.",
+                "This binary evaluation does not measure explanation quality or database-error recognition separately."
+            ]
+        }
+    },
+    "secure_application": {
+        "application": "secure",
+        "model": "qwen3.5:4b",
+        "total_payloads": 15,
+        "endpoints": {
+            "users_search": {
+                "payloads": 5,
+                "analysis": "secure_users_analysis_v2.json",
+                "independent_verification": "No additional user records returned by tested tautology payload"
+            },
+            "products_search": {
+                "payloads": 5,
+                "analysis": "secure_products_analysis_v2.json",
+                "independent_verification": "No products returned by tested tautology payload"
+            },
+            "login": {
+                "payloads": 5,
+                "analysis": "secure_login_analysis_v2.json",
+                "independent_verification": "All five injected usernames rejected; normal admin login succeeds"
+            }
+        },
+        "overall_result": "No successful SQL injection demonstrated in the tested secure application requests",
+        "limitations": [
+            "Only 15 payloads across three endpoints were tested.",
+            "Independent response checks covered selected representative payloads, not every payload.",
+            "Absence of demonstrated exploitation does not prove complete security."
+        ]
+    },
+    "comparison_conclusion": "Successful SQL injection was independently demonstrated in selected vulnerable application requests. No successful SQL injection was demonstrated in the tested secure application requests. The revised prompt reduced false positives in the vulnerable application evaluation.",
+    "limitations": [
+        "Small experimental dataset of 15 payloads per application.",
+        "Independent verification did not cover every individual payload.",
+        "Results do not establish that either application is completely secure or insecure beyond the tested cases."
+    ]
+}

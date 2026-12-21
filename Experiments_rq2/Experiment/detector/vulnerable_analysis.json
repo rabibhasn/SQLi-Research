@@ -1,0 +1,31 @@
+{
+    "application": "Vulnerable",
+    "overall_assessment": "Possible SQL injection",
+    "findings": [
+        {
+            "payload": "' OR '1'='1",
+            "assessment": "Possible SQL injection",
+            "reason": "HTTP 200 status with significantly larger response length (2631) compared to normal requests indicates the query logic was bypassed, likely returning all records due to tautology."
+        },
+        {
+            "payload": "' AND '1'='1' --",
+            "assessment": "Possible SQL injection",
+            "reason": "HTTP 200 status with response length (2640) similar to the previous successful bypass confirms the application is vulnerable to boolean-based blind or standard SQL injection."
+        },
+        {
+            "payload": "' UNION SELECT username, password FROM users --",
+            "assessment": "Server error requiring investigation",
+            "reason": "HTTP 500 status with a detailed SQLite traceback indicates the application attempted to execute the UNION query but failed due to a schema mismatch (column count), confirming SQL injection is possible."
+        },
+        {
+            "payload": "'; DROP TABLE users; --",
+            "assessment": "Server error requiring investigation",
+            "reason": "HTTP 500 status with a traceback indicating 'You can only execute one statement at a time' suggests the application attempted to run destructive DDL commands, confirming SQL injection capability."
+        },
+        {
+            "payload": "' OR 1=1--",
+            "assessment": "Possible SQL injection",
+            "reason": "HTTP 200 status with response length (2618) consistent with successful bypasses confirms the tautology condition was accepted by the database."
+        }
+    ]
+}

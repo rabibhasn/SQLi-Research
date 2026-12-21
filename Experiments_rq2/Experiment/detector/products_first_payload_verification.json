@@ -1,0 +1,10 @@
+{
+    "endpoint": "/products/search",
+    "payload": "' OR '1'='1",
+    "baseline": "Laptop search returns Laptop only",
+    "observed_result": "Laptop, Keyboard, Mouse and Monitor returned",
+    "http_status": 200,
+    "ground_truth": "Evidence consistent with successful SQL injection",
+    "llm_assessment": "Evidence consistent with successful SQL injection",
+    "llm_error": "None identified"
+}

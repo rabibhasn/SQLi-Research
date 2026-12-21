@@ -1,0 +1,18 @@
+[
+  {
+    "username": "notadmin",
+    "password": "admin123",
+    "status_code": 200,
+    "location": null,
+    "response_length": 2271,
+    "invalid_credentials": true
+  },
+  {
+    "username": "' OR 1=1--",
+    "password": "admin123",
+    "status_code": 302,
+    "location": "/",
+    "response_length": 189,
+    "invalid_credentials": false
+  }
+]

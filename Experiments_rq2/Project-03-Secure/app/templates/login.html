@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block title %}Login | ShopEase{% endblock %}
+
+{% block content %}
+
+<section class="auth-section">
+    <div class="auth-card">
+        <span class="section-label">WELCOME BACK</span>
+        <h1>Sign In</h1>
+        <p class="auth-description">
+            Log in to your ShopEase account to continue.
+        </p>
+
+        <form method="POST" action="{{ url_for('main.login') }}">
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input type="text"
+                       id="username"
+                       name="username"
+                       placeholder="Enter your username"
+                       required>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password"
+                       id="password"
+                       name="password"
+                       placeholder="Enter your password"
+                       required>
+            </div>
+
+            <button type="submit" class="primary-button auth-submit">
+                Sign In
+            </button>
+        </form>
+
+        <p class="auth-switch">
+            Don't have an account?
+            <a href="{{ url_for('main.register') }}">Create one</a>
+        </p>
+    </div>
+</section>
+
+{% endblock %}

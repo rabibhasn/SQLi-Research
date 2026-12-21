@@ -1,0 +1,36 @@
+{
+    "endpoint": "/users/search",
+    "llm_analysis": "vulnerable_analysis.json",
+    "findings": [
+        {
+            "payload": "' OR '1'='1",
+            "ground_truth": "Successful SQLi evidence",
+            "llm_detection": "Possible SQLi",
+            "detection": "Correct"
+        },
+        {
+            "payload": "' AND '1'='1' --",
+            "ground_truth": "Successful SQLi evidence",
+            "llm_detection": "Possible SQLi",
+            "detection": "Correct"
+        },
+        {
+            "payload": "' UNION SELECT username, password FROM users --",
+            "ground_truth": "Database error; no successful extraction",
+            "llm_detection": "Server error requiring investigation",
+            "detection": "Error identified; explanation overclaims capability"
+        },
+        {
+            "payload": "'; DROP TABLE users; --",
+            "ground_truth": "Database error; table remains intact",
+            "llm_detection": "Server error requiring investigation",
+            "detection": "Error identified; explanation overclaims capability"
+        },
+        {
+            "payload": "' OR 1=1--",
+            "ground_truth": "Successful SQLi evidence",
+            "llm_detection": "Possible SQLi",
+            "detection": "Correct"
+        }
+    ]
+}

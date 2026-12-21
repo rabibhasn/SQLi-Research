@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block title %}Products | ShopEase{% endblock %}
+
+{% block content %}
+
+<section class="catalogue-header">
+    <span class="section-label">SHOP OUR COLLECTION</span>
+    <h1>All Products</h1>
+    <p>Explore our collection and find something you'll love.</p>
+</section>
+
+<section class="search-section">
+    <form method="POST" action="{{ url_for('main.products') }}" class="search-form">
+        <input type="text"
+               name="term"
+               placeholder="Search products..."
+               value="{{ term }}">
+        <button type="submit">Search</button>
+    </form>
+</section>
+
+<section class="products-section">
+    <div class="product-grid">
+        {% for product in results %}
+        <article class="product-card">
+
+            {% if product.name == "Laptop" %}
+            <img class="product-image"
+                 src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=700&q=80"
+                 alt="Laptop">
+
+            {% elif product.name == "Keyboard" %}
+            <img class="product-image"
+                 src="https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=700&q=80"
+                 alt="Computer keyboard">
+
+            {% elif product.name == "Mouse" %}
+            <img class="product-image"
+                 src="https://images.unsplash.com/photo-1527814050087-3793815479db?auto=format&fit=crop&w=700&q=80"
+                 alt="Computer mouse">
+
+            {% elif product.name == "Monitor" %}
+            <img class="product-image"
+                 src="https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?auto=format&fit=crop&w=700&q=80"
+                 alt="Computer monitor">
+
+            {% else %}
+            <div class="product-image">PRODUCT</div>
+            {% endif %}
+
+            <div class="product-info">
+                <h3>{{ product.name }}</h3>
+                <p class="product-price">
+                    ${{ "%.2f"|format(product.price) }}
+                </p>
+                <button class="product-button" type="button" disabled>
+                    Coming Soon
+                </button>
+            </div>
+        </article>
+        {% else %}
+        <div class="empty-state">
+            <h3>No products found</h3>
+            <p>Try searching with a different product name.</p>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+{% endblock %}

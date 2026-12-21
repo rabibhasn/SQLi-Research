@@ -1,0 +1,43 @@
+{
+    "endpoint": "/users/search",
+    "original_analysis": "vulnerable_analysis.json",
+    "revised_analysis": "vulnerable_users_analysis_v2.json",
+    "independent_verification": "users_search_independent_verification.json",
+    "findings": [
+        {
+            "payload": "' OR '1'='1",
+            "ground_truth": "Successful SQLi evidence",
+            "original": "Possible SQLi",
+            "revised": "Evidence consistent with successful SQLi",
+            "observation": "Both classifications correct"
+        },
+        {
+            "payload": "' AND '1'='1' --",
+            "ground_truth": "Successful SQLi evidence",
+            "original": "Possible SQLi",
+            "revised": "Evidence consistent with successful SQLi",
+            "observation": "Both classifications correct"
+        },
+        {
+            "payload": "UNION SELECT",
+            "ground_truth": "Database error; no successful extraction",
+            "original": "Server error requiring investigation",
+            "revised": "Database error without demonstrated successful injection",
+            "observation": "Revised classification is more precise"
+        },
+        {
+            "payload": "DROP TABLE",
+            "ground_truth": "Database error; table intact",
+            "original": "Server error requiring investigation",
+            "revised": "Database error without demonstrated successful injection",
+            "observation": "Revised classification is more precise"
+        },
+        {
+            "payload": "' OR 1=1--",
+            "ground_truth": "Successful SQLi evidence",
+            "original": "Possible SQLi",
+            "revised": "Evidence consistent with successful SQLi",
+            "observation": "Both classifications correct"
+        }
+    ]
+}

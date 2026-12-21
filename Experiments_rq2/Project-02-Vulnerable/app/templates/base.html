@@ -1,0 +1,52 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}ShopEase{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="navbar">
+            <a href="{{ url_for('main.index') }}" class="logo">ShopEase<span>.</span></a>
+
+            <nav class="main-nav">
+                <a href="{{ url_for('main.index') }}">Home</a>
+                <a href="{{ url_for('main.products') }}">Products</a>
+            </nav>
+
+            <div class="nav-account">
+                {% if session.get('username') %}
+                <span class="welcome-user">
+                    Welcome, {{ session.get('username') }}
+                </span>
+                <a href="{{ url_for('main.logout') }}" class="nav-button">Logout</a>
+                {% else %}
+                <a href="{{ url_for('main.login') }}">Login</a>
+                <a href="{{ url_for('main.register') }}" class="nav-button">Register</a>
+                {% endif %}
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+        {% for category, message in messages %}
+        <div class="flash-message {{ category }}">{{ message }}</div>
+        {% endfor %}
+        {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        <p>&copy; 2026 ShopEase. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>

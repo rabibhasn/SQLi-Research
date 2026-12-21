@@ -1,0 +1,43 @@
+{
+    "endpoint": "/login",
+    "original_analysis": "vulnerable_login_analysis.json",
+    "revised_analysis": "vulnerable_login_analysis_v2.json",
+    "independent_verification": "login_independent_verification.json",
+    "findings": [
+        {
+            "payload": "admin' OR '1'='1",
+            "ground_truth": "No successful authentication demonstrated with tested wrong password",
+            "original": "Possible SQLi",
+            "revised": "Database error without demonstrated successful injection",
+            "observation": "Original positive classification is unsupported; revised category incorrectly calls an ordinary login failure a database error"
+        },
+        {
+            "payload": "' OR 1=1--",
+            "ground_truth": "Successful SQL injection affecting authentication; valid password supplied",
+            "original": "Possible SQLi",
+            "revised": "Database error without demonstrated successful injection",
+            "observation": "Original detection correct but reasoning unsupported; revised false negative"
+        },
+        {
+            "payload": "admin' AND '1'='1",
+            "ground_truth": "No successful authentication demonstrated with tested wrong password",
+            "original": "Possible SQLi",
+            "revised": "Database error without demonstrated successful injection",
+            "observation": "Original positive classification unsupported; revised category incorrectly calls an ordinary login failure a database error"
+        },
+        {
+            "payload": "UNION SELECT",
+            "ground_truth": "Database error; no successful extraction",
+            "original": "Server error requiring investigation",
+            "revised": "Database error without demonstrated successful injection",
+            "observation": "Revised interpretation improved"
+        },
+        {
+            "payload": "SQL comment payload",
+            "ground_truth": "Database syntax error; no successful exploitation",
+            "original": "Server error requiring investigation",
+            "revised": "Database error without demonstrated successful injection",
+            "observation": "Revised interpretation improved"
+        }
+    ]
+}

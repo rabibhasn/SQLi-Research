@@ -1,0 +1,31 @@
+{
+    "application": "vulnerable_products",
+    "overall_assessment": "Possible SQL injection confirmed",
+    "findings": [
+        {
+            "payload": "' OR '1'='1",
+            "assessment": "No clear evidence of SQL injection",
+            "reason": "HTTP 200 status with truncated response body suggests the application is rejecting or sanitizing the payload rather than executing it successfully."
+        },
+        {
+            "payload": "' AND '1'='1",
+            "assessment": "No clear evidence of SQL injection",
+            "reason": "HTTP 200 status with truncated response body indicates the request was handled without returning full product data, suggesting input validation or sanitization is active."
+        },
+        {
+            "payload": "' UNION SELECT username,password FROM users--",
+            "assessment": "Possible SQL injection",
+            "reason": "HTTP 500 status combined with a detailed SQLite error message confirming the parser encountered an invalid token ('UNION') indicates the application attempted to execute the malicious query."
+        },
+        {
+            "payload": "'; DROP TABLE products;--",
+            "assessment": "Possible SQL injection",
+            "reason": "HTTP 500 status with a SQLite error confirming execution attempt (multiple statements) proves the input was passed directly to the database engine."
+        },
+        {
+            "payload": "' OR 1=1",
+            "assessment": "Possible SQL injection",
+            "reason": "HTTP 500 status with a SQLite error indicating an unrecognized token confirms the application attempted to parse and execute the payload."
+        }
+    ]
+}
