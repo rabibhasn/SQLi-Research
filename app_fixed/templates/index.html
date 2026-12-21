@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+
+{% block title %}ShopEase | Online Shopping{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+    <div class="hero-content">
+        <span class="hero-tag">WELCOME TO SHOPEASE</span>
+        <h1>Find Everything<br>You Love.</h1>
+        <p>Discover quality products at great prices. Simple, convenient shopping starts here.</p>
+        <a href="{{ url_for('main.products') }}" class="primary-button">
+            Explore Products
+        </a>
+    </div>
+    <div class="hero-decoration">SHOP</div>
+</section>
+
+<section class="products-section">
+    <div class="section-heading">
+        <div>
+            <span class="section-label">OUR COLLECTION</span>
+            <h2>Featured Products</h2>
+        </div>
+        <a href="{{ url_for('main.products') }}" class="view-all">
+            View All Products →
+        </a>
+    </div>
+
+    <div class="product-grid">
+        {% for product in products %}
+        <article class="product-card">
+
+            {% if product.name == "Laptop" %}
+            <img class="product-image"
+                 style="width:100%; height:190px; object-fit:cover;"
+                 src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=700&q=80"
+                 alt="Laptop">
+
+            {% elif product.name == "Keyboard" %}
+            <img class="product-image"
+                 style="width:100%; height:190px; object-fit:cover;"
+                 src="https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=700&q=80"
+                 alt="Keyboard">
+
+            {% elif product.name == "Mouse" %}
+            <img class="product-image"
+                 style="width:100%; height:190px; object-fit:cover;"
+                 src="https://images.unsplash.com/photo-1527814050087-3793815479db?auto=format&fit=crop&w=700&q=80"
+                 alt="Mouse">
+
+            {% elif product.name == "Monitor" %}
+            <img class="product-image"
+                 style="width:100%; height:190px; object-fit:cover;"
+                 src="https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?auto=format&fit=crop&w=700&q=80"
+                 alt="Monitor">
+
+            {% else %}
+            <div class="product-image">PRODUCT</div>
+            {% endif %}
+
+            <div class="product-info">
+                <h3>{{ product.name }}</h3>
+                <p class="product-price">
+                    ${{ "%.2f"|format(product.price) }}
+                </p>
+                <a href="{{ url_for('main.products') }}"
+                   class="product-button">
+                    View Product
+                </a>
+            </div>
+        </article>
+        {% endfor %}
+    </div>
+</section>
+
+{% endblock %}

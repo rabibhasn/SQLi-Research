@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block title %}User Search | SQLi Research Lab{% endblock %}
+
+{% block content %}
+
+<div class="eyebrow">Research Module 02 / Database Exploration</div>
+
+<section class="panel">
+    <h2>User Database Search</h2>
+    <p class="panel-description">
+        Search registered users in the application's SQLite database.
+    </p>
+
+    <form method="POST">
+        <div class="form-group">
+            <label for="term">Search username</label>
+            <input type="text"
+                   id="term"
+                   name="term"
+                   placeholder="e.g. alice"
+                   value="{{ term }}"
+                   autocomplete="off">
+        </div>
+
+        <button type="submit">Search Users →</button>
+    </form>
+
+    {% if request.method == 'POST' %}
+
+    {% if results %}
+    <div class="section-heading" style="margin-top: 30px;">
+        <h2>Search Results</h2>
+        <span>{{ results|length }} result(s)</span>
+    </div>
+
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Username</th>
+                    <th>Role</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for user in results %}
+                <tr>
+                    <td>{{ user.id }}</td>
+                    <td>{{ user.username }}</td>
+                    <td>{{ user.role }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="empty-state">
+        No matching users found.
+    </div>
+    {% endif %}
+
+    {% endif %}
+
+</section>
+
+{% endblock %}

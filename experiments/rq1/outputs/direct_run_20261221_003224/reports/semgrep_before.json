@@ -1,0 +1,155 @@
+{
+    "version": "1.189.0",
+    "results": [
+        {
+            "check_id": "semgrep-rules.flask-sql-injection",
+            "path": "/src/app/routes.py",
+            "start": {
+                "line": 75,
+                "col": 20,
+                "offset": 2302
+            },
+            "end": {
+                "line": 75,
+                "col": 39,
+                "offset": 2321
+            },
+            "extra": {
+                "message": "User-controlled input is interpolated into SQL and passed to execute(). Use parameterized queries.",
+                "metadata": {},
+                "severity": "ERROR",
+                "fingerprint": "requires login",
+                "lines": "requires login",
+                "validation_state": "NO_VALIDATOR",
+                "engine_kind": "OSS"
+            }
+        },
+        {
+            "check_id": "semgrep-rules.flask-sql-injection",
+            "path": "/src/app/routes.py",
+            "start": {
+                "line": 111,
+                "col": 23,
+                "offset": 3313
+            },
+            "end": {
+                "line": 111,
+                "col": 42,
+                "offset": 3332
+            },
+            "extra": {
+                "message": "User-controlled input is interpolated into SQL and passed to execute(). Use parameterized queries.",
+                "metadata": {},
+                "severity": "ERROR",
+                "fingerprint": "requires login",
+                "lines": "requires login",
+                "validation_state": "NO_VALIDATOR",
+                "engine_kind": "OSS"
+            }
+        },
+        {
+            "check_id": "semgrep-rules.flask-sql-injection",
+            "path": "/src/app/routes.py",
+            "start": {
+                "line": 129,
+                "col": 23,
+                "offset": 3850
+            },
+            "end": {
+                "line": 129,
+                "col": 42,
+                "offset": 3869
+            },
+            "extra": {
+                "message": "User-controlled input is interpolated into SQL and passed to execute(). Use parameterized queries.",
+                "metadata": {},
+                "severity": "ERROR",
+                "fingerprint": "requires login",
+                "lines": "requires login",
+                "validation_state": "NO_VALIDATOR",
+                "engine_kind": "OSS"
+            }
+        }
+    ],
+    "errors": [],
+    "paths": {
+        "scanned": [
+            "/src/app/__init__.py",
+            "/src/app/database.py",
+            "/src/app/routes.py"
+        ]
+    },
+    "time": {
+        "rules": [],
+        "rules_parse_time": 0.018429040908813477,
+        "profiling_times": {
+            "config_time": 2.461562395095825,
+            "core_time": 29.58678412437439,
+            "ignores_time": 0.00011348724365234375,
+            "total_time": 32.08701252937317
+        },
+        "parsing_time": {
+            "total_time": 0.05635499954223633,
+            "per_file_time": {
+                "mean": 0.05635499954223633,
+                "std_dev": 0.0
+            },
+            "very_slow_stats": {
+                "time_ratio": 0.0,
+                "count_ratio": 0.0
+            },
+            "very_slow_files": []
+        },
+        "scanning_time": {
+            "total_time": 0.102783203125,
+            "per_file_time": {
+                "mean": 0.03426106770833333,
+                "std_dev": 0.0012392404371186986
+            },
+            "very_slow_stats": {
+                "time_ratio": 0.0,
+                "count_ratio": 0.0
+            },
+            "very_slow_files": []
+        },
+        "matching_time": {
+            "total_time": 0.011169195175170898,
+            "per_file_and_rule_time": {
+                "mean": 0.011169195175170898,
+                "std_dev": 0.0
+            },
+            "very_slow_stats": {
+                "time_ratio": 0.0,
+                "count_ratio": 0.0
+            },
+            "very_slow_rules_on_files": []
+        },
+        "tainting_time": {
+            "total_time": 0.004172801971435547,
+            "per_def_and_rule_time": {
+                "mean": 0.0005961145673479353,
+                "std_dev": 2.7387184728672296e-07
+            },
+            "very_slow_stats": {
+                "time_ratio": 0.0,
+                "count_ratio": 0.0
+            },
+            "very_slow_rules_on_defs": []
+        },
+        "fixpoint_timeouts": [],
+        "prefiltering": {
+            "project_level_time": 0.0,
+            "file_level_time": 0.0,
+            "rules_with_project_prefilters_ratio": 0.0,
+            "rules_with_file_prefilters_ratio": 1.0,
+            "rules_selected_ratio": 0.3333333333333333,
+            "rules_matched_ratio": 0.3333333333333333
+        },
+        "targets": [],
+        "total_bytes": 0,
+        "max_memory_bytes": 99364992
+    },
+    "engine_requested": "OSS",
+    "skipped_rules": [],
+    "profiling_results": []
+}

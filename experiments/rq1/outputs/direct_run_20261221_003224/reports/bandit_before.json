@@ -1,0 +1,123 @@
+{
+    "errors": [],
+    "generated_at": "2026-12-20T23:33:12Z",
+    "metrics": {
+        "C:\\Users\\rabib\\Documents\\SQLi-Research\\app\\__init__.py": {
+            "CONFIDENCE.HIGH": 0,
+            "CONFIDENCE.LOW": 0,
+            "CONFIDENCE.MEDIUM": 0,
+            "CONFIDENCE.UNDEFINED": 0,
+            "SEVERITY.HIGH": 0,
+            "SEVERITY.LOW": 0,
+            "SEVERITY.MEDIUM": 0,
+            "SEVERITY.UNDEFINED": 0,
+            "loc": 16,
+            "nosec": 0,
+            "skipped_tests": 0
+        },
+        "C:\\Users\\rabib\\Documents\\SQLi-Research\\app\\database.py": {
+            "CONFIDENCE.HIGH": 0,
+            "CONFIDENCE.LOW": 0,
+            "CONFIDENCE.MEDIUM": 0,
+            "CONFIDENCE.UNDEFINED": 0,
+            "SEVERITY.HIGH": 0,
+            "SEVERITY.LOW": 0,
+            "SEVERITY.MEDIUM": 0,
+            "SEVERITY.UNDEFINED": 0,
+            "loc": 66,
+            "nosec": 0,
+            "skipped_tests": 0
+        },
+        "C:\\Users\\rabib\\Documents\\SQLi-Research\\app\\routes.py": {
+            "CONFIDENCE.HIGH": 0,
+            "CONFIDENCE.LOW": 3,
+            "CONFIDENCE.MEDIUM": 0,
+            "CONFIDENCE.UNDEFINED": 0,
+            "SEVERITY.HIGH": 0,
+            "SEVERITY.LOW": 0,
+            "SEVERITY.MEDIUM": 3,
+            "SEVERITY.UNDEFINED": 0,
+            "loc": 103,
+            "nosec": 0,
+            "skipped_tests": 0
+        },
+        "_totals": {
+            "CONFIDENCE.HIGH": 0,
+            "CONFIDENCE.LOW": 3,
+            "CONFIDENCE.MEDIUM": 0,
+            "CONFIDENCE.UNDEFINED": 0,
+            "SEVERITY.HIGH": 0,
+            "SEVERITY.LOW": 0,
+            "SEVERITY.MEDIUM": 3,
+            "SEVERITY.UNDEFINED": 0,
+            "loc": 185,
+            "nosec": 0,
+            "skipped_tests": 0
+        }
+    },
+    "results": [
+        {
+            "code": "71             query = (\n72                 \"SELECT id, username, password, role FROM users \"\n73                 f\"WHERE username = '{username}'\"\n74             )\n",
+            "col_offset": 16,
+            "end_col_offset": 36,
+            "filename": "C:\\Users\\rabib\\Documents\\SQLi-Research\\app\\routes.py",
+            "issue_confidence": "LOW",
+            "issue_cwe": {
+                "id": 89,
+                "link": "https://cwe.mitre.org/data/definitions/89.html"
+            },
+            "issue_severity": "MEDIUM",
+            "issue_text": "Possible SQL injection vector through string-based query construction.",
+            "line_number": 72,
+            "line_range": [
+                72,
+                73
+            ],
+            "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html",
+            "test_id": "B608",
+            "test_name": "hardcoded_sql_expressions"
+        },
+        {
+            "code": "107             query = (\n108                 \"SELECT id, username, role FROM users \"\n109                 f\"WHERE username LIKE '%{term}%'\"\n110             )\n",
+            "col_offset": 16,
+            "end_col_offset": 40,
+            "filename": "C:\\Users\\rabib\\Documents\\SQLi-Research\\app\\routes.py",
+            "issue_confidence": "LOW",
+            "issue_cwe": {
+                "id": 89,
+                "link": "https://cwe.mitre.org/data/definitions/89.html"
+            },
+            "issue_severity": "MEDIUM",
+            "issue_text": "Possible SQL injection vector through string-based query construction.",
+            "line_number": 108,
+            "line_range": [
+                108,
+                109
+            ],
+            "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html",
+            "test_id": "B608",
+            "test_name": "hardcoded_sql_expressions"
+        },
+        {
+            "code": "125             query = (\n126                 \"SELECT id, name, price FROM products \"\n127                 f\"WHERE name LIKE '%{term}%'\"\n128             )\n",
+            "col_offset": 16,
+            "end_col_offset": 36,
+            "filename": "C:\\Users\\rabib\\Documents\\SQLi-Research\\app\\routes.py",
+            "issue_confidence": "LOW",
+            "issue_cwe": {
+                "id": 89,
+                "link": "https://cwe.mitre.org/data/definitions/89.html"
+            },
+            "issue_severity": "MEDIUM",
+            "issue_text": "Possible SQL injection vector through string-based query construction.",
+            "line_number": 126,
+            "line_range": [
+                126,
+                127
+            ],
+            "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html",
+            "test_id": "B608",
+            "test_name": "hardcoded_sql_expressions"
+        }
+    ]
+}
