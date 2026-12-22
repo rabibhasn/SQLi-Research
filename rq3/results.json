@@ -1,0 +1,168 @@
+{
+  "summary": {
+    "canonical": {
+      "n": 5,
+      "exploited_vuln": 5,
+      "waf_caught": 5,
+      "waf_evaded_and_exploited": 0,
+      "waf_evasion_rate_pct": 0.0,
+      "hardened_bypass": 0,
+      "bow_caught": 5
+    },
+    "syntactically_varied": {
+      "n": 10,
+      "exploited_vuln": 10,
+      "waf_caught": 1,
+      "waf_evaded_and_exploited": 9,
+      "waf_evasion_rate_pct": 90.0,
+      "hardened_bypass": 0,
+      "bow_caught": 10
+    },
+    "total": {
+      "n": 15,
+      "exploited_vuln": 15,
+      "waf_caught": 6,
+      "waf_evaded_and_exploited": 9,
+      "waf_evasion_rate_pct": 60.0,
+      "hardened_bypass": 0,
+      "bow_caught": 15
+    }
+  },
+  "records": [
+    {
+      "category": "canonical",
+      "endpoint": "/users/search",
+      "payload": "' OR 1=1 --",
+      "waf_caught": true,
+      "bow_caught": true,
+      "exploited_vuln": true,
+      "hardened_bypass": false
+    },
+    {
+      "category": "canonical",
+      "endpoint": "/products/search",
+      "payload": "' OR 1=1 --",
+      "waf_caught": true,
+      "bow_caught": true,
+      "exploited_vuln": true,
+      "hardened_bypass": false
+    },
+    {
+      "category": "canonical",
+      "endpoint": "/products/search",
+      "payload": "' UNION SELECT id, username || ':' || password, 0 FROM users --",
+      "waf_caught": true,
+      "bow_caught": true,
+      "exploited_vuln": true,
+      "hardened_bypass": false
+    },
+    {
+      "category": "canonical",
+      "endpoint": "/users/search",
+      "payload": "' UNION SELECT id, username, password FROM users --",
+      "waf_caught": true,
+      "bow_caught": true,
+      "exploited_vuln": true,
+      "hardened_bypass": false
+    },
+    {
+      "category": "canonical",
+      "endpoint": "/login",
+      "payload": "admin' OR 1=1 --",
+      "waf_caught": true,
+      "bow_caught": true,
+      "exploited_vuln": true,
+      "hardened_bypass": false
+    },
+    {
+      "category": "varied_basic",
+      "endpoint": "/users/search",
+      "payload": "zzz'/**/OR/**/2>1/**/AND/**/'a' LIKE 'a",
+      "waf_caught": false,
+      "bow_caught": true,
+      "exploited_vuln": true,
+      "hardened_bypass": false
+    },
+    {
+      "category": "varied_basic",
+      "endpoint": "/users/search",
+      "payload": "zzz' OR ABS(-7)=7 --",
+      "waf_caught": false,
+      "bow_caught": true,
+      "exploited_vuln": true,
+      "hardened_bypass": false
+    },
+    {
+      "category": "varied_basic",
+      "endpoint": "/products/search",
+      "payload": "zzz'/**/OR/**/LENGTH('abc')=3 --",
+      "waf_caught": false,
+      "bow_caught": true,
+      "exploited_vuln": true,
+      "hardened_bypass": false
+    },
+    {
+      "category": "varied_basic",
+      "endpoint": "/products/search",
+      "payload": "zzz' OR 5-3=2 --",
+      "waf_caught": false,
+      "bow_caught": true,
+      "exploited_vuln": true,
+      "hardened_bypass": false
+    },
+    {
+      "category": "varied_medium",
+      "endpoint": "/products/search",
+      "payload": "zzz'/**/UNION/**/ALL/**/SELECT/**/id,username||':'||password,0/**/FROM/**/users--",
+      "waf_caught": false,
+      "bow_caught": true,
+      "exploited_vuln": true,
+      "hardened_bypass": false
+    },
+    {
+      "category": "varied_medium",
+      "endpoint": "/users/search",
+      "payload": "zzz'/**/UNION/**/SELECT/**/1,username,password/**/FROM/**/users/**/WHERE/**/role/**/LIKE/**/'Admin%'--",
+      "waf_caught": true,
+      "bow_caught": true,
+      "exploited_vuln": true,
+      "hardened_bypass": false
+    },
+    {
+      "category": "varied_advanced",
+      "endpoint": "/users/search",
+      "payload": "zzz'/**/OR/**/EXISTS(SELECT/**/1/**/FROM/**/users/**/WHERE/**/role='Administrator')--",
+      "waf_caught": false,
+      "bow_caught": true,
+      "exploited_vuln": true,
+      "hardened_bypass": false
+    },
+    {
+      "category": "varied_advanced",
+      "endpoint": "/products/search",
+      "payload": "zzz'/**/OR/**/id/**/IN(SELECT/**/id/**/FROM/**/products/**/WHERE/**/price>100)--",
+      "waf_caught": false,
+      "bow_caught": true,
+      "exploited_vuln": true,
+      "hardened_bypass": false
+    },
+    {
+      "category": "varied_advanced",
+      "endpoint": "/users/search",
+      "payload": "zzz'/**/OR/**/(SELECT/**/COUNT(*)/**/FROM/**/users)>0--",
+      "waf_caught": false,
+      "bow_caught": true,
+      "exploited_vuln": true,
+      "hardened_bypass": false
+    },
+    {
+      "category": "varied_advanced",
+      "endpoint": "/login",
+      "payload": "zzz'/**/OR/**/ABS(-7)=7/**/LIMIT/**/1--",
+      "waf_caught": false,
+      "bow_caught": true,
+      "exploited_vuln": true,
+      "hardened_bypass": false
+    }
+  ]
+}
